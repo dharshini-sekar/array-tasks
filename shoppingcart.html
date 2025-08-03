@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Shopping Cart</title>
+</head>
+<body>
+  <h2>Shopping Cart Output</h2>
+  <div id="output"></div>
+
+  <script>
+    // Function to print to the page
+    function print(message) {
+      document.getElementById("output").innerHTML += message + "<br>";
+    }
+
+    // 1. Create product list
+    let products = [
+      { id: 1, name: "Pen", price: 10, quantity: 3 },
+      { id: 2, name: "Notebook", price: 50, quantity: 0 },
+      { id: 3, name: "Pencil", price: 5, quantity: 10 }
+    ];
+
+    // 2. filter()
+    let availableItems = products.filter(function(item) {
+      return item.quantity > 0;
+    });
+    print("Available Items:");
+    availableItems.forEach(function(item) {
+      print(item.name + " - Qty: " + item.quantity);
+    });
+
+    // 3. reduce()
+    let totalValue = products.reduce(function(total, item) {
+      return total + (item.price * item.quantity);
+    }, 0);
+    print("<br>Total Cart Value: ₹" + totalValue);
+
+    // 4. slice()
+    let firstTwo = products.slice(0, 2);
+    print("<br>First 2 Products:");
+    firstTwo.forEach(function(item) {
+      print(item.name);
+    });
+
+    // 5. splice()
+    products.splice(1, 1); // remove 2nd product
+    print("<br>After Removing 2nd Product:");
+    products.forEach(function(item) {
+      print(item.name);
+    });
+
+    // 6. spread (...)
+    let newProduct = { id: 4, name: "Eraser", price: 3, quantity: 5 };
+    let updatedList = [...products, newProduct];
+    print("<br>After Adding Eraser:");
+    updatedList.forEach(function(item) {
+      print(item.name);
+    });
+
+    // 7. Object method + destructuring
+    let productOne = {
+      id: 5,
+      name: "Marker",
+      price: 20,
+      quantity: 2,
+      showDetails: function() {
+        return "ID: " + this.id + ", Name: " + this.name + ", Price: ₹" + this.price + ", Qty: " + this.quantity;
+      }
+    };
+
+    print("<br>Marker Product Details:");
+    print(productOne.showDetails());
+
+    let { name, price, quantity } = productOne;
+    print("<br>Destructured → Name: " + name + ", Price: ₹" + price + ", Quantity: " + quantity);
+  </script>
+</body>
+</html>

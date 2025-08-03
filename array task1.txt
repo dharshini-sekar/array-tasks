@@ -1,0 +1,45 @@
+array task1
+// 1. filter()
+    let numbers = [5, 12, 8, 20];
+    let filtered = numbers.filter(function(num) {
+      return num > 10;
+    });
+    console.log("Filtered (num > 10):", filtered); // [12, 20]
+
+
+    // 2. reduce() 
+    let nums = [1, 2, 3, 4];
+    let total = nums.reduce(function(sum, value) {
+      return sum + value;
+    }, 0);
+    console.log("Total sum:", total);
+
+
+    // 3. slice() 
+    let fruits = ["apple", "banana", "cherry", "date"];
+    let part = fruits.slice(1, 3);
+    console.log("Sliced part:", part); 
+
+
+    // 4. splice() 
+    let items = ["a", "b", "c", "d"];
+    items.splice(1, 1, "x"); 
+    console.log("After splice:", items); 
+
+
+    // 5. spread
+    let arr1 = [1, 2];
+    let arr2 = [3, 4];
+    let clone = [...arr1];
+    let merged = [...arr1, ...arr2];
+    console.log("Clone:", clone); 
+    console.log("Merged:", merged); 
+
+
+output:
+VM156:6 Filtered (num > 10): (2) [12, 20]
+VM156:13 Total sum: 10
+VM156:18 Sliced part: (2) ['banana', 'cherry']
+VM156:23 After splice: (4) ['a', 'x', 'c', 'd']
+VM156:30 Clone: (2) [1, 2]
+VM156:31 Merged: (4) [1, 2, 3, 4]

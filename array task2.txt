@@ -1,0 +1,23 @@
+array task2
+// 1. Create object
+let student = {
+  name: "Alex",
+  age: 20,
+  
+  // 2. Method to display 
+  displayInfo: function() {
+    console.log(`Name: ${this.name}, Age: ${this.age}`);
+  }
+};
+
+student.displayInfo();
+
+// 3. Access and modify properties
+student.age = 21;
+console.log("Updated Age:", student.age); 
+
+output
+
+VM160:8 Name: Alex, Age: 20
+VM160:16 Updated Age: 21
+undefined

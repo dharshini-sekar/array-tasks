@@ -1,0 +1,55 @@
+ array task3
+// 1. Destructuring from an object
+    let student = {
+      name: "Ava",
+      age: 21
+    };
+
+    let { name, age } = student;
+    console.log("Name:", name); 
+    console.log("Age:", age);  
+
+
+    // 2. Destructuring with default values
+    let user = {
+      username: "Alex"
+    };
+
+    let { username, email = "no-email@example.com" } = user;
+    console.log("Username:", username); 
+    console.log("Email:", email);      
+
+    // 3. Nested object destructuring
+    let person = {
+      fullName: "John",
+      address: {
+        city: "Delhi",
+        zip: 110001
+      }
+    };
+
+    let { address: { city, zip } } = person;
+    console.log("City:", city); 
+    console.log("ZIP:", zip);   
+
+    // 4. Spread operator - clone object
+    let original = { a: 1, b: 2 };
+    let clone = { ...original };
+    console.log("Clone:", clone);
+
+    // 5. Spread operator - merge objects
+    let obj1 = { x: 10 };
+    let obj2 = { y: 20 };
+    let merged = { ...obj1, ...obj2 };
+    console.log("Merged:", merged);
+    });
+   
+output
+Name: Ava
+VM164:9 Age: 21
+VM164:17 Username: Alex
+VM164:18 Email: no-email@example.com
+VM164:30 City: Delhi
+VM164:31 ZIP: 110001
+VM164:36 Clone: {a: 1, b: 2}
+VM164:42 Merged: {x: 10, y: 20}
